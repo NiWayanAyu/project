@@ -1,0 +1,142 @@
+p {
+    font-family: 'Poppins', sans-serif;
+    font-size: 16px;
+    letter-spacing: .5px;
+    text-align: justify;
+}
+ h1{
+      font-family: 'Playfair Display', serif;
+    }
+
+.iconic {
+  font-family: 'Playfair Display', serif;
+  font-weight: bold;
+}
+
+.jumbotron {
+    padding: 12px;
+    background-color: #ccc;
+    height: fit-content;
+}
+.navbar {
+    /* font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; */
+    font-family: 'Playfair Display', serif;
+    font-weight: bold;
+}
+
+/* Baris ketiga (full width elegan) */
+    .luxury-banner {
+      color: #0f0f0f;
+      text-align: center;
+      padding: 8px;
+      margin-top: 45px;
+    }
+
+    .luxury-banner i {
+      color: #f8d47b;
+      font-size: 2.2rem;
+      margin-bottom: 13px;
+      display: block;
+    }
+
+    .luxury-banner h5 {
+      font-weight: 500;
+      font-size: 1.25rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #414040;
+      margin: 0;
+    }
+
+    .luxury-banner::before {
+      content: '';
+      display: block;
+      width: 100px;
+      height: 2px;
+      background: #f8d47b;
+      margin: 0 auto 15px;
+      opacity: 0.8;
+    }
+/* mobil */
+    body {
+      background-color: #ccc;
+    }
+
+    .models-section {
+      background: #cccccc93;
+      height: fit-content;
+    }
+
+    .model-card {
+      transition: all 0.3s ease;
+      border-radius: 15px;
+      overflow: hidden;
+      background: #fff;
+    }
+
+    .model-card img {
+      transition: transform 0.4s ease;
+      height: 220px;
+      object-fit: cover;
+    }
+
+    .model-card:hover img {
+      transform: scale(1.05);
+    }
+
+    .model-card:hover {
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    .card-title {
+      font-family: 'Playfair Display', serif;
+      color: #111;
+    }
+
+    .carousel-indicators [data-bs-target] {
+      background-color: #111;
+    }
+
+    @media (max-width: 768px) {
+      .model-card img {
+        height: 180px;
+      }
+    }
+
+    /* bagian dealers */
+    .map-container iframe {
+    filter: grayscale(20%) contrast(95%);
+    transition: filter 0.3s ease;
+  }
+  .map-container iframe:hover {
+    filter: grayscale(0%);
+  }
+  .form-control:focus, .form-select:focus {
+    border-color: #111;
+    box-shadow: 0 0 0 0.2rem rgba(17, 17, 17, 0.1);
+  }
+
+  /* built&price */
+  .py-5 {
+      background:  #cccccc93 ;
+      font-family: 'Poppins', sans-serif;
+    }
+    .config-card {
+      border-radius: 15px;
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+    .config-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+    .color-choice {
+      width: 35px; height: 35px; border-radius: 50%;
+      cursor: pointer; border: 2px solid #aaa;
+      transition: all 0.2s ease-in-out;
+    }
+    .color-choice.active { border: 3px solid #000; }
+    .preview-img {
+      width: 100%; border-radius: 12px; object-fit: cover;
+      height: 250px;
+    }

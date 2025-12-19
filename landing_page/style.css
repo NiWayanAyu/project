@@ -1,0 +1,232 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    line-height: 1.8;
+    background-color: #ddc392;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    /*padding: 1rem 1rem;*/
+    padding: 8px;
+    background: #6b423c;
+    box-shadow: 0 1px 5px rgba(0,0,0,0.05);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+h1 {
+    text-shadow: 3px 3px 7px #e78686;
+    font-size: 40px;
+    /*background-color: rgb(78, 41, 41);*/
+    padding:9px;
+    border-radius: 10px;
+    text-align: center;
+    font-family: fantasy;
+}
+
+nav a {
+    text-decoration: none;
+    margin-right: 20px;
+    font-size: 22px;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    color: black;
+    text-shadow: 3px 3px 5px #e78686;
+    font-weight: bold;
+}
+
+header nav a:hover, button:hover {
+    color: #f39898;
+}
+
+button {
+    /*padding: 10px 10px;*/
+    color: black;
+    background: #A47149;
+    text-shadow: 1px 1px 1px #e78686;
+    border: none;
+    padding: 0.5rem 1.25rem;
+    border-radius: 0.75rem;
+    cursor: pointer;
+}
+
+.main {
+    width: 650px;
+    padding: 10px;
+    box-sizing: border-box;
+    float: left;
+}  
+
+.judul {
+    font-family:"playfair";
+    font-size: 95px;
+    font-weight: bolder;
+    text-align: left;
+    line-height: 1.4;
+    margin-bottom: 10px;
+    margin-left: 170px;
+    color: #755237;
+}
+
+.icon {
+    font-size: 23px;
+    font-family: "playfair";
+    font-style: italic ;
+    color: #2B1B17;
+    margin-left: 30px;
+    text-shadow: 1px 1px 3px #352417;
+}
+
+.side {
+    width: 690px;
+    padding: 10px;
+    box-sizing: border-box;
+    float: right;
+}
+
+.img {
+    width: 400px;
+    height: 400px;
+    background-image: url(img.jpg);
+    margin-left: 90px;
+}
+
+.awal {
+    font-size: 40px;
+    color:#422d1d;
+    font-weight: bold;
+    margin-left: 10px;
+    font-family: cursive;
+}
+
+.des {
+    font-size: 18px;
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+    margin: 10px
+}
+
+.tengah {
+    font-size: 40px;
+    color:#422d1d;
+    font-weight: bold;
+    margin-left: 15px;
+    font-family: cursive;
+}
+
+.akhir {
+    font-size: 23px;
+    color:#422d1d;
+    font-weight: bold;
+    margin-left: 7px;
+    font-family: cursive;
+    text-align: center;
+    padding: 7px;
+    margin-bottom: 15px;
+}
+
+.about {
+    clear: both;
+    font-size: 18px;
+    color:#2B1B17;
+    margin-left: 15px;
+    margin-right: 18px;
+    text-align: justify;
+}
+
+.menu {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.card {
+    background: #976b4c;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    width: 240px;
+    overflow: hidden;
+    text-align: center;
+    margin-left: 70px;
+}
+
+.card img {
+    width: 220px;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+    margin: 10px auto;
+}
+
+.card h3 {
+    margin: 10px 0 5px;
+    color: #4b2e2a;
+}
+
+.card p {
+    margin: 0 0 15px;
+    color: #4b2e2a;
+    font-weight: bold;
+}
+
+.contact {
+    margin-top: 100px;
+    margin-bottom: 30px;
+}
+
+.kontak {
+    font-size: 35px;
+    text-align: center;
+    color: #4b2e2a;
+    padding: 10px;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 300px;
+    margin: auto;
+}
+
+input, textarea {
+    padding: 10px;
+    border: 1px solid #ccc;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    background: #333;
+    color: white;
+    margin-top: 20px;
+}
+
+
+
+
+
+.cf:before,
+.cf:after {
+    content: " "; /* 1 */
+    display: table; /* 2 */
+}
+
+.cf:after {
+    clear: both;
+}
+
+/**
+ * For IE 6/7 only
+ * Include this rule to trigger hasLayout and contain floats.
+ */
+.cf {
+    *zoom: 1;
+}

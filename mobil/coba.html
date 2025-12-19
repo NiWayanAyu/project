@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Build & Price - Luxury Cars</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+  <style>
+    body {
+      background: #f8f9fa;
+      font-family: 'Poppins', sans-serif;
+    }
+    .config-card {
+      border-radius: 15px;
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+    .config-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+    .color-choice {
+      width: 35px; height: 35px; border-radius: 50%;
+      cursor: pointer; border: 2px solid #aaa;
+      transition: all 0.2s ease-in-out;
+    }
+    .color-choice.active { border: 3px solid #000; }
+    .preview-img {
+      width: 100%; border-radius: 12px; object-fit: cover;
+      height: 250px;
+    }
+  </style>
+</head>
+<body>
+
+<section id="built" class="built py-5">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 class="fw-bold" style="font-family: 'Playfair Display', serif;">Build & Price</h2>
+      <p class="text-muted">Create a car that reflects your style.
+Customize every detail — from color to performance — and see your vision take shape.</p>
+    </div>
+
+    <div class="row g-4">
+      <!-- Configurator -->
+      <div class="col-lg-6">
+        <div class="card config-card p-4 shadow-sm">
+          <h5 class="fw-bold mb-3">Select Model</h5>
+          <select id="modelSelect" class="form-select mb-4">
+            <option value="Audi R8 V10 Plus">Audi R8 V10 Plus - $200,000</option>
+            <option value="BMW i8 Series">BMW i8 Series - $160,000</option>
+            <option value="McLaren 720S Supercar">McLaren 720S Supercar - $310,000</option>
+            <option value="Mercedes-AMG GTR">Mercedes-AMG GTR - $180,000</option>
+            <option value="Ferrari SF90">Ferrari SF90 - $450,000</option>
+            <option value="Lamborghini Huracán V-10">Lamborghini Huracán V-10 - $260,000</option>
+            <option value="Tesla Model S Plaid">Tesla Model S Plaid - $135,000</option>
+            <option value="Range Rover">Range Rover - $130,000</option>
+          </select>
+
+          <h5 class="fw-bold mb-3">Choose Color</h5>
+          <div class="d-flex gap-2 flex-wrap mb-4">
+            <div class="color-choice active" data-color="Red" style="background:red;"></div>
+            <div class="color-choice" data-color="Black" style="background:black;"></div>
+            <div class="color-choice" data-color="White" style="background:white;"></div>
+            <div class="color-choice" data-color="Blue" style="background:royalblue;"></div>
+            <div class="color-choice" data-color="Silver" style="background:silver;"></div>
+          </div>
+
+          <h5 class="fw-bold mb-3">Additional Packages</h5>
+          <div class="form-check">
+            <input class="form-check-input package-option" type="checkbox" value="Sport Package" id="pkg1">
+            <label class="form-check-label" for="pkg1">Sport Package (+$7,000)</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input package-option" type="checkbox" value="Luxury Package" id="pkg2">
+            <label class="form-check-label" for="pkg2">Luxury Package (+$10,000)</label>
+          </div>
+          <div class="form-check mb-4">
+            <input class="form-check-input package-option" type="checkbox" value="Track Performance" id="pkg3">
+            <label class="form-check-label" for="pkg3">Track Performance (+$15,000)</label>
+          </div>
+
+          <div class="text-center mt-4">
+            <h4>Total Price: <span id="totalPrice" class="fw-bold text-dark">$200,000</span></h4>
+          </div>
+
+          <div class="text-center mt-4">
+            <button id="submitBtn" class="btn btn-dark px-4">Submit Configuration</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Preview / Confirmation -->
+      <div class="col-lg-6">
+        <div class="card config-card p-4 shadow-sm text-center">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/0/0c/2015_Audi_R8_V10_Plus_quattro_S-A_5.2_Front.jpg" id="carPreview" alt="Car Preview" class="preview-img mb-3">
+          <h5 id="previewTitle" class="fw-bold mb-1">Audi R8 V10 Plus</h5>
+          <p class="text-muted mb-3" id="previewDesc">Color: Red</p>
+          <div id="confirmationMessage" class="alert alert-success mt-3 d-none">
+            ✅ Your configuration has been submitted successfully!
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- === FOOTER === -->
+<footer style="background-color:#111; color:#ddd; padding:60px 0 30px;">
+  <div class="container">
+    <div class="row gy-4">
+      <!-- Brand -->
+      <div class="col-md-4">
+        <h5 class="text-white fw-bold" style="font-family:'Playfair Display',serif;">LuxMotors</h5>
+        <p class="small text-secondary mb-0">
+          Designed for performance, crafted for luxury.  
+          Explore premium automobiles built to perfection.
+        </p>
+      </div>
+
+      <!-- Links -->
+      <div class="col-md-4">
+        <h5 class="text-white fw-bold" style="font-family:'Playfair Display',serif;">Quick Links</h5>
+        <ul class="list-unstyled small">
+          <li><a href="#" class="text-secondary text-decoration-none d-block py-1">Home</a></li>
+          <li><a href="#" class="text-secondary text-decoration-none d-block py-1">Models</a></li>
+          <li><a href="#" class="text-secondary text-decoration-none d-block py-1">Dealers</a></li>
+          <li><a href="#" class="text-secondary text-decoration-none d-block py-1">Build & Price</a></li>
+        </ul>
+      </div>
+
+      <!-- Social -->
+      <div class="col-md-4">
+        <h5 class="text-white fw-bold" style="font-family:'Playfair Display',serif;">Connect With Us</h5>
+        <div class="d-flex align-items-center">
+          <a href="#" class="text-secondary fs-4 me-3"><i class="bi bi-facebook"></i></a>
+          <a href="#" class="text-secondary fs-4 me-3"><i class="bi bi-instagram"></i></a>
+          <a href="#" class="text-secondary fs-4 me-3"><i class="bi bi-twitter-x"></i></a>
+          <a href="#" class="text-secondary fs-4"><i class="bi bi-youtube"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <hr class="border-secondary my-4">
+    <p class="text-center small text-secondary mb-0">&copy; 2025 LuxMotors. All rights reserved.</p>
+  </div>
+</footer>
+
+
+<script>
+  // Harga dasar tiap model
+  const modelPrices = {
+    "Audi R8 V10 Plus": 200000,
+    "BMW i8 Series": 160000,
+    "McLaren 720S Supercar": 310000,
+    "Mercedes-AMG GTR": 180000,
+    "Ferrari SF90": 450000,
+    "Lamborghini Huracán V-10": 260000,
+    "Tesla Model S Plaid": 135000,
+    "Range Rover": 130000
+  };
+
+  // Ganti gambar sesuai model (bisa disesuaikan)
+  const modelImages = {
+    "Audi R8 V10 Plus": "https://images.ctfassets.net/lym53uuylvg8/38P8pUVw4JbSdIcx3v1BEX/e61e1a144209a6e18836765c9c709ce0/7_Of_The_Best_Audis_Sold_On_Collecting_Cars__21_.jpg?fm=webp&w=1200&q=85",
+    "BMW i8 Series": "https://www.bmw.mn/content/dam/bmw/common/all-models/i-series/i8/2014/design/intro-design-ts-fw-01-XXL.jpg",
+    "McLaren 720S Supercar": "https://mclaren.scene7.com/is/image/mclaren/720S-Coupe_hero:crop-16x9?wid=1920&hei=1080",
+    "Mercedes-AMG GTR": "https://www.stratstone.com/-/media/stratstone/mercedes-benz/amg-models/inline-images/amg-hub/mercedes-amg-gtr-green-720x405px.ashx",
+    "Ferrari SF90": "https://cdn.motor1.com/images/mgl/qkk7zv/s3/novitec-ferrari-sf90-stradale-2022.jpg",
+    "Lamborghini Huracán V-10": "https://robbreport.com/wp-content/uploads/2024/03/huracan-sterrato_a032bd-e1711654074252.jpg",
+    "Tesla Model S Plaid": "https://www.topgear.com/sites/default/files/2023/05/WhatsApp%20Image%202023-05-04%20at%2015.53.19.jpeg",
+    "Range Rover": "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=900&q=80"
+  };
+
+  const modelSelect = document.getElementById("modelSelect");
+  const colorChoices = document.querySelectorAll(".color-choice");
+  const packageOptions = document.querySelectorAll(".package-option");
+  const totalPriceDisplay = document.getElementById("totalPrice");
+  const previewImg = document.getElementById("carPreview");
+  const previewTitle = document.getElementById("previewTitle");
+  const previewDesc = document.getElementById("previewDesc");
+  const confirmationMessage = document.getElementById("confirmationMessage");
+
+  let selectedColor = "Red";
+
+  function updatePreview() {
+    const model = modelSelect.value;
+    previewImg.src = modelImages[model];
+    previewTitle.textContent = model;
+    previewDesc.textContent = `Color: ${selectedColor}`;
+  }
+
+  function updateTotal() {
+    const model = modelSelect.value;
+    let total = modelPrices[model];
+    if (document.getElementById("pkg1").checked) total += 7000;
+    if (document.getElementById("pkg2").checked) total += 10000;
+    if (document.getElementById("pkg3").checked) total += 15000;
+    totalPriceDisplay.textContent = `$${total.toLocaleString()}`;
+  }
+
+  colorChoices.forEach(choice => {
+    choice.addEventListener("click", () => {
+      colorChoices.forEach(c => c.classList.remove("active"));
+      choice.classList.add("active");
+      selectedColor = choice.dataset.color;
+      updatePreview();
+    });
+  });
+
+  modelSelect.addEventListener("change", () => {
+    updatePreview();
+    updateTotal();
+  });
+
+  packageOptions.forEach(opt => opt.addEventListener("change", updateTotal));
+
+  document.getElementById("submitBtn").addEventListener("click", () => {
+    updateTotal();
+    updatePreview();
+    confirmationMessage.classList.remove("d-none");
+    setTimeout(() => confirmationMessage.classList.add("d-none"), 4000);
+  });
+
+  // Init awal
+  updatePreview();
+  updateTotal();
+</script>
+
+</body>
+</html>
+
